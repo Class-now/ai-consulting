@@ -12,7 +12,15 @@ const b64 = (s) => {
   for (const b of bytes) bin += String.fromCharCode(b);
   return btoa(bin);
 };
-const encWord = (s) => `=?UTF-8?B?${b64(s)}?=`;
+// RFC 2047: keep each encoded-word under 75 chars, fold between words.
+const encWord = (s) => {
+  const chars = Array.from(s);
+  const parts = [];
+  for (let i = 0; i < chars.length; i += 12) {
+    parts.push(`=?UTF-8?B?${b64(chars.slice(i, i + 12).join(""))}?=`);
+  }
+  return parts.join("\r\n ");
+};
 const clean = (v, max) => String(v ?? "").replace(/\r\n?/g, "\n").trim().slice(0, max);
 const oneLine = (s) => s.replace(/[\r\n]+/g, " ");
 
