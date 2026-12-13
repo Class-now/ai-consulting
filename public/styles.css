@@ -55,3 +55,13 @@ footer a { color:var(--mute); }
   .plans { grid-template-columns:1fr; }
   .work:has(> img, > video) { grid-template-columns:1fr; gap:12px; }
 }
+
+.contact-form { display:grid; gap:14px; max-width:40em; margin-top:16px; }
+.contact-form label { display:grid; gap:4px; font-size:.92rem; font-weight:700; }
+.contact-form input, .contact-form textarea { font:inherit; font-weight:400; padding:10px 12px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+.contact-form input:focus, .contact-form textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.contact-form .actions { margin:4px 0 0; }
+.btn { border:0; cursor:pointer; font:inherit; font-weight:700; }
+.btn:disabled { opacity:.6; cursor:default; }
+.form-status { margin:0; font-size:.92rem; }
+.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }

@@ -1,0 +1,24 @@
+name = "ai-consulting"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+account_id = "2a2cd17e54df7e92d0f3fcd804ec1f55"
+workers_dev = false
+
+routes = [
+  { pattern = "shotarotakakura.com", custom_domain = true },
+  { pattern = "www.shotarotakakura.com", custom_domain = true },
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = true
+
+[[send_email]]
+name = "MAIL"
+destination_address = "shotaro.takakura@gmail.com"
+
+[vars]
+MAIL_FROM = "form@shotarotakakura.com"
+MAIL_TO = "shotaro.takakura@gmail.com"
