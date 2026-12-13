@@ -12,7 +12,7 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'failed');
       form.reset();
-      status.textContent = '送信しました。当日中を目安にご返信します。';
+      status.textContent = '送信しました。内容を拝見してご返信します。';
     } catch {
       status.textContent = '送信できませんでした。お手数ですが、下のメールアドレスへ直接お送りください。';
     } finally {
