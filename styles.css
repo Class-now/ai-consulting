@@ -25,7 +25,10 @@ h2 { margin:64px 0 20px; padding-bottom:8px; border-bottom:1px solid var(--line)
 h3 { margin:0 0 2px; font-size:1.08rem; }
 section > p { max-width:40em; }
 
-.work { margin-bottom:32px; }
+.group { margin:40px 0 4px; color:var(--mute); font-size:.92rem; font-weight:700; letter-spacing:.04em; }
+.group-lead { margin:0 0 20px; color:var(--mute); font-size:.92rem; }
+h2 + .group { margin-top:0; }
+.work { margin-bottom:28px; }
 .work:has(> img, > video) { display:grid; grid-template-columns:240px minmax(0, 1fr); gap:24px; align-items:start; }
 .work > img, .work > video { width:100%; border:1px solid var(--line); display:block; }
 .work p { margin:0; }
