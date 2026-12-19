@@ -74,3 +74,10 @@ footer a { color:var(--mute); }
 .btn:disabled { opacity:.6; cursor:default; }
 .form-status { margin:0; font-size:.92rem; }
 .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+/* 動画制作のページから戻ったとき、左から幕が引かれるように切り替わる */
+@view-transition { navigation:auto; }
+::view-transition-old(root) { animation:none; mix-blend-mode:normal; }
+::view-transition-new(root) { animation:curtain .85s cubic-bezier(.76, 0, .24, 1) both; mix-blend-mode:normal; }
+@keyframes curtain { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+@media (prefers-reduced-motion:reduce) { @view-transition { navigation:none; } }

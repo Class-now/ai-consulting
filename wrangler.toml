@@ -20,5 +20,6 @@ name = "MAIL"
 destination_address = "shotaro.takakura@gmail.com"
 
 [vars]
+PORTFOLIO_ORIGIN = "https://class-now.github.io"
 MAIL_FROM = "form@shotarotakakura.com"
 MAIL_TO = "shotaro.takakura@gmail.com"

@@ -76,6 +76,32 @@ async function contact(request, env) {
   return json({ ok: true });
 }
 
+// 作品集の実体は Class-now/portfolio（GitHub Pages）。/portfolio/ 以下をそのまま中継する。
+async function portfolio(request, env, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
+  }
+  const headers = new Headers();
+  for (const h of ["accept", "range", "if-range", "if-none-match", "if-modified-since"]) {
+    const v = request.headers.get(h);
+    if (v) headers.set(h, v);
+  }
+  const origin = env.PORTFOLIO_ORIGIN;
+  const upstream = await fetch(origin + url.pathname + url.search, {
+    method: request.method,
+    headers,
+    redirect: "manual",
+  });
+  if (upstream.status === 404) return env.ASSETS.fetch(request);
+  const res = new Response(upstream.body, upstream);
+  const location = res.headers.get("location");
+  if (location) {
+    const to = new URL(location, origin + url.pathname);
+    if (to.host === new URL(origin).host) res.headers.set("location", to.pathname + to.search);
+  }
+  return res;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -87,6 +113,11 @@ export default {
       if (request.method !== "POST") return json({ ok: false }, 405);
       return contact(request, env);
     }
+    if (url.pathname === "/portfolio") {
+      url.pathname = "/portfolio/";
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname.startsWith("/portfolio/")) return portfolio(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };
