@@ -46,7 +46,7 @@ async function contact(request, env) {
     `メール: ${email}`,
     `会社名・屋号: ${company || "（未記入）"}`,
     "",
-    "効率化したい業務:",
+    "ご相談内容:",
     message,
     "",
     `送信日時: ${new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}`,

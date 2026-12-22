@@ -14,7 +14,7 @@
       form.reset();
       status.textContent = '送信しました。内容を拝見してご返信します。';
     } catch {
-      status.textContent = '送信できませんでした。お手数ですが、下のメールアドレスへ直接お送りください。';
+      status.textContent = '送信できませんでした。お手数ですが、shotaro.takakura@gmail.comへ直接お送りください。';
     } finally {
       button.disabled = false;
     }
