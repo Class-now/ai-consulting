@@ -139,3 +139,4 @@ main h2{font-size:23px;margin:20px 0}main h3{font-size:18px}
 .lineup{font-size:14px}.lineup a:first-child{color:var(--red)}
 @media(max-width:620px){.list{display:block}.list dd{margin-bottom:16px}.door{justify-content:space-between}.lineup{gap:12px;font-size:13px}}
 .strip img{object-position:top}
+.door{display:grid;grid-template-columns:1fr 1fr;gap:12px}.door small{display:block;font-size:clamp(11px,2.9vw,14px);font-weight:400;margin-top:6px;color:#494740}.door a{align-self:start}@media(min-width:800px){.strip img{aspect-ratio:1/1}.door a:last-child{border-left:1px solid var(--line);padding-left:28px}}.strip small{display:block;font-weight:400;color:#595550;font-size:12px}
