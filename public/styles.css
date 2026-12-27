@@ -1,161 +1,208 @@
+/* ai-consulting/public/styles.css と portfolio/portfolio.css は同じ内容にそろえる。
+   濃い灰＝映像を見る面／白と薄い灰＝読む面／黄＝押す所だけ。ほかの色は足さない。 */
 :root {
-  --ink:#152828; --paper:#faf9f4; --line:#c9cec8; --muted:#475858;
-  --red:#ad3922; --teal:#006554; --tone:var(--red);
+  --ink:#1c2126; --muted:#535d67;
+  --dark:#2c333a; --on-dark:#fff;
+  --pale:#dfe4e8; --stripe:#eff2f4; --white:#fff;
+  --ask:#ffd21f;
+  --gap:20px; --bar:56px;
 }
 * { box-sizing:border-box }
-body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Helvetica Neue",Arial,"Hiragino Sans",Meiryo,"Yu Gothic Medium","Yu Gothic",sans-serif; overflow-wrap:anywhere }
-main { width:min(1100px,90%); margin:auto }
-a { color:inherit; text-underline-offset:5px; font-weight:700 }
-a:hover { text-decoration-thickness:2px }
-a:focus-visible,button:focus-visible { outline:3px solid #4287f4; outline-offset:4px }
-h1,h2,h3,p,dl,dd,figure { margin:0 }
-h1,h2,h3 { line-height:1.45; text-wrap:balance }
-h1 { font-size:clamp(1.6rem,3.55vw,2.79rem); margin:16px 0 20px; letter-spacing:-.035em }
-h2 { font-size:clamp(1.5rem,3.2vw,2.4rem); margin:8px 0 28px }
-h3 { font-size:1.28rem }
-h3 span { display:inline-block; max-width:100% }
-.feature p a { display:block; margin-top:12px; color:var(--red); font-size:.93rem }
-#work ul { margin:12px 0 0; padding-left:1.3em }
-#work li::marker { color:var(--teal) }
-.sample ol { padding-left:1.6em; margin:0; list-style:decimal-leading-zero }
-.sample li::marker { color:var(--red); font-weight:bold; font-size:.85rem }
-.sample li+li { margin-top:14px }
-.sample li span { display:block; color:var(--muted); font-size:.9rem }
-header,nav,.name,.links,footer { display:flex; align-items:center; gap:24px }
-header,footer { justify-content:space-between; padding:24px 0; font-size:.92rem }
-header { border-bottom:1px solid var(--line) }
-header a,.routes a { text-decoration:none }
-header nav a:not(.btn):hover { text-decoration:underline }
-.name { gap:12px; font-size:1.25rem; letter-spacing:.08em }
-.name i { width:26px; height:26px; background:linear-gradient(135deg,var(--teal) 45%,transparent 45% 55%,#e55b37 55%); border-radius:50% }
-.btn { background:var(--ink); color:white; padding:10px 22px; border-radius:100px; cursor:pointer; font:inherit; font-weight:700; border:none }
-.btn:hover { background:var(--teal) }
-.btn:disabled { opacity:.6 }
-.hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:7%; padding:clamp(48px,7vw,94px) 0 }
-.eyebrow { font:700 .79rem/1.5 Arial,sans-serif; color:var(--tone); letter-spacing:.14em }
-.intro .eyebrow { color:var(--muted) }
-.intro p:last-child { max-width:30em; color:var(--ink) }
-.routes { display:grid; gap:12px }
-.routes a { display:flex; gap:5%; align-items:center; padding:26px 6%; background:#ffd6bd; color:#522010; border-radius:10px; font-size:.9rem; transition:transform .2s }
-.routes a+a { background:#b8e7d7; color:#0a423b }
-.routes svg { width:16%; flex:none }
-.routes strong { display:block; font-size:clamp(1.1rem,1.85vw,1.5rem) }
-.routes a::after { content:"↘"; margin-left:auto; font-size:1.6rem }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) { .routes a:hover { transform:translateY(-4px) } }
-section { padding:48px 0 72px; border-top:2px solid; scroll-margin-top:12px }
-#work { --tone:var(--teal) }
-#contact,#plans { --tone:var(--muted) }
-small { display:block; color:var(--tone); font-weight:bold; margin-bottom:7px }
-.row,.feature,.contact { display:grid; grid-template-columns:36% 1fr; gap:7%; padding:28px 0; align-items:start }
-.row { border-bottom:1px solid var(--line) }
-.feature { background:#fff; padding:36px; border-radius:10px; border-left:5px solid #ea6138; margin-bottom:8px }
-.feature h3 { font-size:1.65rem; margin-bottom:14px }
-dl div { display:grid; grid-template-columns:7.5em 1fr; gap:10px }
-dt { font-weight:700 }
-dl div+div { border-top:1px solid var(--line); margin-top:14px; padding-top:14px }
-figure { display:flex; align-items:center; gap:7%; padding:32px 6%; margin:32px 0; background:#132139; color:white; border-radius:10px }
-video { width:210px; max-width:100%; aspect-ratio:9/16; display:block; background:#050f2b }
-figcaption { max-width:32em }
-figcaption small { color:#b9d7ff }
-figcaption h3 { font-size:clamp(1.2rem,2.15vw,1.65rem) }
-figcaption p { margin:16px 0 24px }
-.links { margin-top:36px; flex-wrap:wrap; color:var(--tone) }
-.rates { margin:18px 0; background:white; padding:24px }
-.rates div { grid-template-columns:1fr 1fr; gap:6% }
-.rates span { display:block; font-weight:400; font-size:.93rem; margin-top:6px }
-#ai-plans { padding:48px 0 12px }
-.plans { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:20px 0 }
-.plan { background:white; padding:24px; border-top:3px solid var(--teal) }
-.plan h3 { font-size:1.12rem }
-.price { font-size:1.7rem; font-weight:700 }
-.price span { font-size:.96rem }
-.plan ul { font-size:.93rem; padding-left:1.2em; margin:8px 0 0 }
-.fine,footer { color:var(--muted); font-size:.9rem }
-.contact { padding:0 }
-.address { margin:24px 0 }
-form,label { display:grid; gap:14px; min-width:0 }
-label { gap:4px; font-weight:bold }
-input,textarea { min-width:0; width:100%; font:inherit; font-weight:400; border:1px solid #839593; border-radius:4px; padding:10px }
-input:focus,textarea:focus { outline:2px solid var(--teal) }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:calc(var(--bar) + 12px) }
+html:has(dialog[open]) { overflow:hidden }
+body { margin:0; color:var(--ink); background:var(--white); font:15px/1.6 "Hiragino Sans","BIZ UDPGothic","Yu Gothic UI",Meiryo,sans-serif; overflow-wrap:anywhere }
+body:lang(ja) { word-break:auto-phrase }
+body:lang(en) { font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif }
+h1,h2,h3,p,dl,dd,ul,figure { margin:0 }
+ul { padding:0; list-style:none }
+h1,h2 { font-size:22px; line-height:1.4 }
+h3 { font-size:16px; line-height:1.4 }
+small { font-size:13px; font-weight:400; color:var(--muted) }
+a { color:inherit; text-underline-offset:4px }
+img,video { display:block; width:100%; height:auto }
+:focus-visible { outline:3px solid #1769ff; outline-offset:3px }
+
+/* 上部の帯。相談だけが黄 */
+.bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:22px; min-height:var(--bar); background:var(--white); font-size:14px }
+.bar .name { margin-right:auto; font-size:17px; font-weight:700; text-decoration:none }
+.bar a { text-decoration:none; padding-block:8px }
+.bar a:hover { text-decoration:underline }
+.ask,.bar .ask { padding:8px 16px; border-radius:4px; background:var(--ask); color:var(--ink); font-weight:700; text-decoration:none }
+.languages { display:flex; gap:12px; font-size:13px }
+.languages [aria-current] { font-weight:700; text-decoration:underline }
+
+/* 全幅の面。中身は1080pxにそろえる */
+.bar,.band,footer { padding-inline:max(20px,calc(50% - 540px)) }
+.band { padding-block:40px 48px }
+.dark { background:var(--dark); color:var(--on-dark) }
+.pale { background:var(--pale) }
+.band>*+* { margin-top:var(--gap) }
+.band>*+h2 { margin-top:44px }
+
+/* 入口。動画とAI研修の2枚 */
+.gates { display:grid; grid-template-columns:1fr 1fr }
+.gates>a { display:block; padding:36px 40px 44px; text-decoration:none }
+.gates>a:first-child { padding-left:max(20px,calc(50vw - 540px)) }
+.gates>a:last-child { padding-right:max(20px,calc(50vw - 540px)) }
+.gates h2 { display:flex; align-items:center; justify-content:space-between; font-size:24px }
+.gates h2::after { content:""; width:10px; height:10px; border:solid; border-width:2px 2px 0 0; transform:rotate(45deg) }
+.gates a:hover h2 { text-decoration:underline }
+.gates ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px }
+.gates li { aspect-ratio:3/4; overflow:hidden; font-weight:700 }
+.gates .pale ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.gates .pale li { display:grid; place-items:center; aspect-ratio:auto; min-height:70px; padding:8px; border-radius:4px; background:var(--white); font-size:17px; text-align:center }
+.gates img { height:100%; object-fit:cover; object-position:top }
+
+.lead p { margin-top:4px; font-size:17px }
+
+/* AI研修: 社員がAIに頼む画面 */
+.scene { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:var(--gap); align-items:start }
+.chat { display:grid; gap:16px }
+.chat>div { max-width:85% }
+.chat p { margin:4px 0 0; padding:10px 14px; border-radius:4px }
+.chat .me { justify-self:end }
+.chat .me small { display:block; text-align:right }
+.chat .me p { background:var(--dark); color:var(--on-dark) }
+.chat .me .memo { background:var(--white); color:var(--ink); box-shadow:inset 0 0 0 1px #7b858e; font-size:14px }
+.chat .ai p { background:var(--stripe) }
+.chat .ai .mail { background:var(--white); box-shadow:inset 0 0 0 1px #7b858e; font-size:14px }
+#flow-heading small { margin-left:12px }
+.steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--gap); margin-bottom:0; padding:0; list-style:none; counter-reset:s }
+.steps li { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:700; counter-increment:s }
+.steps li::before { content:counter(s); display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; background:var(--ink); color:#fff; font-size:15px }
+
+/* 作品 */
+.works { display:grid; gap:24px var(--gap) }
+.tall { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.wide { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.works h3 { margin-top:10px }
+.works small { display:block; color:#cbd2d8 }
+.works a { display:block; text-decoration:none }
+.works a:hover h3 { text-decoration:underline }
+.tall img { aspect-ratio:4/5; object-fit:cover; object-position:top }
+.tall .play { aspect-ratio:9/16 }
+.play { display:block; position:relative; overflow:hidden; aspect-ratio:16/9; background:#000 }
+.play>* { position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover }
+.play>video { object-fit:contain }
+.play button { background:none; cursor:pointer }
+.play:not(.playing)::after { content:""; position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:50%; background:#1c2126d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/22px no-repeat; pointer-events:none }
+.tall .play:not(.playing)::after { top:auto; bottom:10px } /* 縦型は題字が上、横型は字幕が下にある */
+.play:hover::after { background-color:#000 }
+.more { display:inline-block; padding:7px 14px; font-size:14px; border-radius:4px; background:var(--white); color:var(--ink); font-weight:700; text-decoration:none }
+.more:hover { text-decoration:underline }
+
+/* 実績と料金。左右の並びはどの面でも同じ */
+.facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); align-items:start }
+.facts.long { grid-template-columns:minmax(0,1fr) minmax(0,2fr) }
+.panel { padding:20px; border-radius:4px; background:var(--white); color:var(--ink) }
+.panel h2,.panel h3 { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:10px; font-size:17px }
+.rows>* { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:9px 12px }
+.rows>:nth-child(odd) { background:var(--stripe) }
+@media (min-width:761px) {
+  .long dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-flow:column; grid-template-rows:repeat(5,auto); column-gap:var(--gap) }
+  .long dl>:nth-child(n+6):nth-child(odd) { background:none }
+  .long dl>:nth-child(n+6):nth-child(even) { background:var(--stripe) }
+}
+.rows>:target { box-shadow:inset 4px 0 var(--ink) }
+.rows small { flex:none }
+.rows dt { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; min-width:0 }
+.rows dd { flex:none; font-weight:700; font-variant-numeric:tabular-nums; text-align:right }
+.panel p { margin-top:10px }
+
+/* デザイン・台本 */
+.sheets { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 220px; gap:var(--gap); align-items:start }
+.sheets button { display:block; width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:zoom-in }
+.label { display:block; margin-top:10px; font-size:16px; font-weight:700 }
+summary { cursor:pointer; font-size:16px; font-weight:700 }
+.dark details { margin-top:24px }
+details table { width:100%; margin-top:10px; border-collapse:collapse; font-size:15px }
+details th,details td { width:50%; padding:8px 12px; text-align:left; vertical-align:top }
+details tbody tr:nth-child(odd) { background:#3d454d }
+
+/* 相談 */
+.reach { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:32px; align-items:start }
+.reach h2+a { display:inline-block; margin-top:12px; font-weight:700 }
+.reach a+p { margin-top:12px }
+.reach form { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+label { display:grid; gap:4px; font-weight:700 }
+.full { grid-column:1/-1 }
+input,textarea { width:100%; min-width:0; padding:10px; border:1px solid #7b858e; border-radius:4px; background:var(--white); color:var(--ink); font:inherit; font-size:16px; font-weight:400 }
+.send { justify-self:start; padding:11px 32px; border:0; border-radius:4px; background:var(--ask); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; text-decoration:none }
+.send:hover { background:#f2c200 }
+.send:disabled { opacity:.6 }
 .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
-footer { border-top:1px solid var(--line); flex-wrap:wrap }
-@media(max-width:950px) {
-  .hero { gap:4%; grid-template-columns:1fr 1fr }
-  .routes a { padding:24px 5%; gap:4%; font-size:.81rem }
-  .feature,.row,.contact { gap:4% }
-  .feature { padding:24px }
-  dl div { grid-template-columns:1fr; gap:0 }
-  .plan { padding:16px }
-}
-@media(max-width:760px) {
-  header,header nav { gap:12px; padding:14px 0; font-size:.83rem }
-  header nav { padding:0 }
-  .name { font-size:1rem; gap:6px; letter-spacing:.02em }
-  .name i { width:18px; height:18px }
-  header .btn { padding:9px 12px }
-  .hero,.feature,.row,.contact,.plans,.rates div { grid-template-columns:1fr; gap:18px }
-  .hero { padding:32px 0 36px; gap:24px }
-  h1 { font-size:clamp(1.42rem,7.4vw,2.45rem); margin:10px 0 12px }
-  .intro p:last-child { font-size:.94rem }
-  .routes a { padding:17px 6%; gap:5% }
-  .routes svg { width:13%; max-width:54px }
-  .routes strong { font-size:1.14rem }
-  .routes a::after { font-size:1.2rem }
-  section { padding:30px 0 48px }
-  h2 { margin-bottom:20px }
-  .row { padding:22px 0; gap:10px }
-  .feature { padding:20px 16px }
-  .feature h3 { font-size:1.34rem; margin-bottom:8px }
-  .links { gap:12px 18px; font-size:.9rem }
-  figure { flex-direction:column; gap:24px; align-items:center; padding:24px 18px }
-  .rates div { gap:4px }
-  .rates,.plan { padding:18px }
-  .contact { gap:30px }
-}
-@media(max-width:365px) {
-  .name i { display:none }
-  header,header nav { gap:8px; font-size:.77rem }
-  .routes a { font-size:.75rem }
-  .routes strong { font-size:1rem }
-  .name { font-size:.9rem }
-}
-/* 動画制作のページから戻ったとき、左から幕が引かれるように切り替わる */
-@view-transition { navigation:auto; }
-::view-transition-old(root) { animation:none; mix-blend-mode:normal; }
-::view-transition-new(root) { animation:curtain .85s cubic-bezier(.76, 0, .24, 1) both; mix-blend-mode:normal; }
-@keyframes curtain { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
-@media (prefers-reduced-motion:reduce) { @view-transition { navigation:none; } }
+#form-status:empty { display:none }
 
-:root{--paper:#fff;--ink:#252421;--red:#904023;--teal:#904023;--line:#d8d5ce}
-main{max-width:940px}.name i{display:none}
-.door,.lineup{display:flex;flex-wrap:wrap;align-items:center;gap:12px 5%;margin:24px 0}
-.door{font-size:clamp(15px,4vw,23px)}.door a{text-decoration:none}.door a:hover,.strip a:hover{color:var(--red)}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2%}.strip a{text-decoration:none;font-size:clamp(12px,3vw,16px)}
-.strip img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;margin-bottom:8px}
-main section{padding:32px 0;border-top:1px solid var(--line)}main #video{padding-top:0;border:0}
-main h2{font-size:23px;margin:20px 0}main h3{font-size:18px}
-.list{display:grid;grid-template-columns:36% 1fr;gap:16px 2%;font-size:15px}.list dt{font-weight:bold}.list dd{color:#494740}
-#sample{margin-top:28px;border-left:2px solid #904023;padding-left:16px;font-size:15px}#sample p{margin-top:10px}
-.lineup{font-size:14px}.lineup a:first-child{color:var(--red)}
-@media(max-width:620px){.list{display:block}.list dd{margin-bottom:16px}.door{justify-content:space-between}.lineup{gap:12px;font-size:13px}}
-.strip img{object-position:top}
-.door{display:grid;grid-template-columns:1fr 1fr;gap:12px}.door small{display:block;font-size:clamp(11px,2.9vw,14px);font-weight:400;margin-top:6px;color:#494740}.door a{align-self:start}@media(min-width:800px){.strip img{aspect-ratio:1/1}.door a:last-child{border-left:1px solid var(--line);padding-left:28px}}.strip small{display:block;font-weight:400;color:#595550;font-size:12px}
-:root { --cinema:#f8dfd3; --studio:#cdebe5; --rates:#f6e6b8; --desk:#dce6fa; --edit:#eee5fa; --muted:#374759; --link:#76351d; --red:#76351d }
-main>section { padding-block:clamp(36px,5vw,76px); border:0 }
-main>section>h2, main .pitch h1 { font-size:clamp(23px,2.5vw,34px); line-height:1.45; margin:0 0 24px; text-wrap:balance }
-main>#video, main>.hero, main>#samples { background:var(--cinema) }
-main>#work { background:var(--studio) }
-main>#plans, main>#contact:has(#contact-heading) { background:var(--rates) }
-main>#contact, main>.enquiry { background:var(--desk) }
-main>#videos { background:var(--edit) }
-main>#cases { background:#d3e4f5; --line:#869fb8 }
-header,footer { border:0 }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding-block:20px; background:var(--pale); color:var(--ink); font-size:13px }
 
-main#top { width:100%; max-width:none }
-#top>* { padding-inline:max(5%,calc(50% - 470px)) }
-#top .door { gap:0; margin:12px 0 0 }
-#top .door a { background:var(--cinema); padding:clamp(10px,2vw,26px); border:0; align-self:stretch }
-#top .door a:last-child { background:var(--studio); color:#104c47 }
-#top #video { padding-top:24px }
-#video h2 { margin-top:36px }
-#work h2 { color:#104c47 }
+/* 素材クレジット */
+.credits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); align-items:start }
+.credits .panel h2 { font-size:16px }
+.credits li { margin-top:6px; font-size:14px }
+
+/* チラシの紙面。寸法は紙幅に対する比率（cqi）なので、縮小版と拡大版が同じ組みになる */
+.flyer { container-type:inline-size; display:grid; width:100%; aspect-ratio:210/297; box-shadow:0 0 0 1px #0002 }
+.sheet { display:flex; flex-direction:column; color:#3b1d10; background:#fbe3b4; font:600 3.9cqi/1.6 "Yu Mincho","Hiragino Mincho ProN",Georgia,serif; text-align:center }
+.flyer-head { display:block; padding:8cqi 5cqi 6cqi; color:#fff3d9; background:#64290f }
+.flyer strong { display:block; margin-top:3cqi; font-size:14.5cqi; line-height:1.25 }
+.flyer strong:lang(en) { font-size:11cqi }
+.flyer strong span,.cup span { display:block }
+.cups { display:grid; grid-template-columns:repeat(3,1fr); flex:1; align-content:center; padding:0 3cqi }
+.cup b { font-size:4.2cqi }
+.cup span { color:#7a4324 }
+.cup i { display:block; position:relative; width:19cqi; height:19cqi; margin:0 auto 4cqi; border:1.5cqi solid #fff; border-radius:50%; background:#502311; box-shadow:.6cqi 1.2cqi 0 #c08a5c }
+.cup i::after { content:""; position:absolute; top:36%; right:-5cqi; width:4cqi; height:4cqi; border-radius:1cqi; background:#fff }
+.cup:nth-child(2) i { background:#904118 }
+.cup:nth-child(2) i::before { content:""; position:absolute; top:3cqi; left:3cqi; width:4cqi; height:4cqi; border-radius:.8cqi; background:#fff9; box-shadow:5cqi .5cqi #fff9,2.5cqi 5cqi #fff9; transform:rotate(-14deg) }
+.cup:last-child i { background:radial-gradient(ellipse at 50% 38%,#fff0d0 15%,#cb8950 18% 27%,#fff0d0 30% 36%,#cb8950 39%) }
+.flyer-foot { display:block; margin:0 5cqi; padding:5cqi 0 7cqi; border-top:.5cqi solid #64290f }
+.flyer-foot b { display:flex; justify-content:space-between; margin-bottom:1.5cqi; font-size:5.2cqi }
+#poster img { width:min(1600px,calc(100vw - 16px)) }
+#poster.photo { width:fit-content; max-width:calc(100vw - 16px) }
+#poster { width:min(calc(100vw - 16px),max(360px,calc((100dvh - 88px) / 1.4143))); max-width:none; max-height:calc(100dvh - 16px); padding:0; border:0; background:#fff }
+#poster::backdrop { background:#0a1018e0 }
+#poster form { position:sticky; top:0; z-index:1; display:flex; justify-content:flex-end; padding:6px; background:#fff }
+
+@media (max-width:760px) {
+  :root { --gap:16px }
+  #poster.photo { width:calc(100vw - 16px) }
+  #poster.photo #poster-sheet { overflow-x:auto }
+  #poster.photo img { width:auto; height:calc(100dvh - 96px); max-width:none }
+  .bar { gap:14px; font-size:13px }
+  .bar .name { font-size:15px }
+  .bar .ask { padding:8px 12px }
+  .band { padding-block:28px 36px }
+  .tall,.wide { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .facts,.facts.long,.reach,.credits { grid-template-columns:minmax(0,1fr) }
+  .reach { gap:20px }
+  .panel { padding:16px 12px }
+  .panel h2,.panel h3 { padding-inline:4px }
+  .rows>* { padding-inline:8px; gap:10px }
+  li:where(.rows>*) { flex-wrap:wrap; row-gap:0 }
+  .wide>:last-child:nth-child(odd) { grid-column:1/-1 }
+  .wide .play:not(.playing)::after { top:5px; right:5px; width:26px; height:26px; background-size:16px }
+  .sheets { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .sheets.last-narrow>:last-child { max-width:220px }
+  .reach form { grid-template-columns:minmax(0,1fr) }
+  .gates,.scene { grid-template-columns:minmax(0,1fr) }
+  .gates>a:nth-child(n) { padding:20px 20px 24px }
+  .gates ul { gap:8px; margin-top:12px }
+  .gates .pale li { min-height:52px; font-size:15px }
+  .steps { grid-template-columns:minmax(0,1fr); gap:12px }
+}
+/* 言語の切替がある帯は、狭い画面で2段にする */
+@media (max-width:560px) {
+  :root:has(.languages) { --bar:84px }
+  .bar:has(.languages) { flex-wrap:wrap; gap:0 16px; align-content:center }
+  .languages { order:1 }
+  .bar:has(.languages) .name { flex:1 }
+  .bar:has(.languages) .links { order:2; flex-basis:100% }
+}
+.links { display:flex; align-items:center; gap:inherit }
+
+/* ページの行き来で左から幕が引かれる */
+@view-transition { navigation:auto }
+::view-transition-old(root) { animation:none; mix-blend-mode:normal }
+::view-transition-new(root) { animation:curtain .6s cubic-bezier(.76,0,.24,1) both; mix-blend-mode:normal }
+@keyframes curtain { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+@media (prefers-reduced-motion:reduce) { @view-transition { navigation:none } }

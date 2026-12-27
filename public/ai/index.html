@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめてのAI研修｜高倉正太郎</title>
+<meta name="description" content="取引先へのメール、会議メモの整理など、いつもの仕事をAIに頼む練習。はじめての会社向けのAI研修。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="はじめてのAI研修｜高倉正太郎">
+<meta property="og:description" content="取引先へのメール、会議メモの整理など、いつもの仕事をAIに頼む練習。はじめての会社向けのAI研修。">
+<meta property="og:url" content="https://shotarotakakura.com/ai/">
+<meta property="og:image" content="https://shotarotakakura.com/ai/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shotarotakakura.com/ai/">
+<link rel="stylesheet" href="/styles.css?v=1228e">
+</head>
+<body>
+<header class="bar" id="top">
+<a class="name" href="/">高倉正太郎</a>
+<a href="#jobs">研修内容</a>
+<a href="#plans">料金</a>
+<a class="ask" href="#contact">相談</a>
+</header>
+<main>
+<section class="band pale" id="jobs">
+<div class="lead">
+<h1>はじめてのAI研修</h1>
+<p>いつもの仕事をAIに頼む練習</p>
+</div>
+<div class="scene">
+<div class="panel chat" role="group" aria-label="社員がAIに頼む画面の例">
+<div class="me"><small>社員</small><p>このメモで、A社の佐藤さんへのお礼メールを書いて</p><p class="memo">今日の打ち合わせ<br>見積りは金曜までに送る<br>納期は注文から2週間</p></div>
+<div class="ai"><small>AI</small><p class="mail">宛先 A社 佐藤様<br>件名 本日のお打ち合わせのお礼<br><br>A社 佐藤様<br>本日はお時間をいただき、ありがとうございました。お見積りは金曜日までにお送りします。納期はご注文から2週間です。<br>B社 田中</p></div>
+<div class="me"><small>社員</small><p>この内容で送って</p></div>
+<div class="ai"><small>AI</small><p>上記の内容で、A社の佐藤様にお送りしました。</p></div>
+</div>
+<div class="panel">
+<h2>練習する仕事の例</h2>
+<ul class="rows">
+<li>取引先へのメール</li>
+<li>会議メモの整理</li>
+<li>SNSの投稿文</li>
+<li>商品の比較表</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" aria-labelledby="flow-heading">
+<h2 id="flow-heading">研修の流れ<small>勉強会を除く</small></h2>
+<ol class="steps">
+<li>仕事の聞き取り</li>
+<li>AIの準備</li>
+<li>一緒に練習</li>
+<li>手順書のお渡し</li>
+</ol>
+</section>
+
+<section class="band pale">
+<div class="facts">
+<div class="panel" id="cases">
+<h2>受注実績</h2>
+<ul class="rows">
+<li>少人数AI講座<small>講師</small></li>
+<li>在庫表の自動記入<small>仕組みの制作</small></li>
+</ul>
+</div>
+<div class="panel" id="plans">
+<h2>料金<small>1社10名まで、税込、AIの利用料は別</small></h2>
+<dl class="rows">
+<div><dt>勉強会<small>オンライン1時間</small></dt><dd>10,000円</dd></div>
+<div><dt>オンライン研修<small>仕事1つ、90分</small></dt><dd>40,000円</dd></div>
+<div><dt>対面研修<small>仕事2つ、5時間、出張費別</small></dt><dd>80,000円</dd></div>
+<div><dt>継続研修<small>仕事3つまで、オンライン60分を6回</small></dt><dd>150,000円</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="band" id="contact" aria-labelledby="contact-heading">
+<div class="reach">
+<div>
+<h2 id="contact-heading">相談・見積り</h2>
+<a href="mailto:shotaro.takakura@gmail.com">shotaro.takakura@gmail.com</a>
+<p>高倉正太郎<br>國學院大學在学<br>東京・オンライン対応</p>
+</div>
+<form action="/api/contact" id="contact-form" method="post">
+<label><span>お名前</span><input autocomplete="name" maxlength="100" name="name" required></label>
+<label><span>メールアドレス</span><input autocomplete="email" maxlength="200" name="email" required type="email"></label>
+<label class="full"><span><span>会社名・屋号</span> <small>任意</small></span><input autocomplete="organization" maxlength="200" name="company"></label>
+<label class="full"><span>相談したい仕事</span><textarea maxlength="4000" name="message" required rows="4"></textarea></label>
+<label class="hp" aria-hidden="true">空欄のまま<input autocomplete="off" name="website" tabindex="-1"></label>
+<button class="send" type="submit">送信</button>
+<p class="full" id="form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+<footer><span>© 2026 高倉正太郎</span><span><a href="/">トップ</a></span></footer>
+<script defer src="/form.js?v=1228e"></script>
+</body>
+</html>
