@@ -24,7 +24,8 @@ img,video { display:block; width:100%; height:auto }
 
 /* 上部の帯。相談だけが黄 */
 .bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:22px; min-height:var(--bar); background:var(--white); font-size:14px }
-.bar .name { margin-right:auto; font-size:17px; font-weight:700; text-decoration:none }
+.bar .name { display:flex; align-items:baseline; gap:0 10px; margin-right:auto; font-size:17px; font-weight:700; line-height:1.3; white-space:nowrap; text-decoration:none }
+.name small { font-size:14px; color:inherit }
 .bar a { text-decoration:none; padding-block:8px }
 .bar a:hover { text-decoration:underline }
 .ask,.bar .ask { padding:8px 16px; border-radius:4px; background:var(--ask); color:var(--ink); font-weight:700; text-decoration:none }
@@ -189,6 +190,21 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24
   .gates ul { gap:8px; margin-top:12px }
   .gates .pale li { min-height:52px; font-size:15px }
   .steps { grid-template-columns:minmax(0,1fr); gap:12px }
+}
+/* 屋号の下に本人名。帯の高さは変えない */
+@media (max-width:900px) {
+  .bar .name { flex-direction:column; padding-block:0 }
+  .bar a { white-space:nowrap }
+}
+@media (max-width:389px) {
+  .bar { gap:10px }
+  .bar .ask { padding-inline:10px }
+}
+/* AIの帯は、最も狭い画面で研修内容を2行にして全部の行き先を残す */
+@media (max-width:359px) {
+  .bar:has([href="#jobs"]) { gap:8px }
+  .bar:has([href="#jobs"]) .ask { padding-inline:8px }
+  .bar [href="#jobs"] { width:2em; line-height:1.3; white-space:normal; word-break:normal }
 }
 /* 言語の切替がある帯は、狭い画面で2段にする */
 @media (max-width:560px) {
